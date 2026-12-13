@@ -1,5 +1,5 @@
 ---
-status: idea
+status: landed
 updated: 2026-12-13
 source_repo: personal/repo-tasks
 source_session: 84081ab1-d8d6-4570-9a3a-c910b1adc7d9.jsonl
@@ -22,8 +22,9 @@ conditions in a file or directory name, for example
 
 ## Open questions
 
-[NEEDS CLARIFICATION: should scaffoldapy be workable on Windows at all? Recommended: yes, since the
-rest of the family now runs there.]
+[DECISION: Yes. The user, 2026-12-13, asked whether to keep it checking out on Windows and close the plan: "Yes, close it". (decided 2026-12-13)]
+
+The question as it stood: should scaffoldapy be workable on Windows at all? Recommended: yes, since the rest of the family now runs there.
 
 ## Recommended direction
 
@@ -37,3 +38,7 @@ them. Then run the end-to-end tier, which renders every combination, and check o
   forbidden character, unit and end-to-end tiers pass on Linux, and the repo checks out on Windows
   at `~/projects`. A much deeper clone directory fails on path length, with `core.longpaths` unset.
   What is left is the question above.
+
+## Migrated to
+
+- The rule and its reason: `tests/unit/test_repo_sync.py`, which fails on a name Windows forbids.
