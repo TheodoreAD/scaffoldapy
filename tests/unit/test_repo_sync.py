@@ -4,6 +4,7 @@ four such files were byte-identical for a while when only LICENSE actually was: 
 ci.yml had been left behind on the pre-repo-tasks CI recipe, and nothing anywhere would have said
 so. These tests are that "nothing anywhere"."""
 
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -46,3 +47,10 @@ def test_template_gitignore_is_a_superset_of_the_root_one() -> None:
     assert root_entries <= template_entries, (
         f"template/.gitignore is missing entries the root one has: {sorted(root_entries - template_entries)}"
     )
+
+
+def test_no_tracked_name_holds_a_character_windows_forbids() -> None:
+    # One `"` in a Jinja condition is enough to stop the whole repo checking out on NTFS. Jinja
+    # reads single-quoted literals the same, so a condition in a filename uses those.
+    listed = subprocess.run(["git", "ls-files", "-z"], cwd=REPO_ROOT, check=True, capture_output=True, text=True)
+    assert [name for name in listed.stdout.split("\0") if set(name) & set('"<>:|?*')] == []
