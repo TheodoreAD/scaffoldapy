@@ -69,6 +69,7 @@ def test_generated_repo_passes_quality_check_out_of_the_box(
     """
     dst = render(COMBINATIONS[combo_name], run_tasks=True)
     assert (dst / "pyrightconfig.json").exists()  # _tasks ran for real, configs.pull included
+    assert (dst / "pyrefly.toml").exists()  # so the quality.check below type-checks with pyrefly
     # `inv configure`'s user-wide write landed in the sandboxed HOME, not the dev machine's — the
     # positive half of the isolated_home fixture's promise, checked where it is cheapest. Only where
     # direnv exists: `direnv.allow` no-ops without the binary, and the CI runner has none

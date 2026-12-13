@@ -107,3 +107,7 @@ _tasks:
     when: "{{ _copier_operation == 'copy' }}"
   - command: "inv configure"
     when: "{{ _copier_operation == 'copy' }}"
+  # After configure, which pulls pyrefly-base.toml: a new repo starts on pyrefly. An existing one
+  # moves when somebody runs this there, so `copier update` never changes its type checker.
+  - command: "inv typecheck.adopt"
+    when: "{{ _copier_operation == 'copy' }}"
