@@ -32,7 +32,7 @@ concurrency:
 jobs:
   # Pinned to a commit, not @main: a moving ref would change this project's audit the moment the
   # upstream default branch moved, in a repo nobody is touching. The trailing comment is the
-  # readable version — repo-tasks publishes no releases, so the date is what there is to name.
-  # Bump both together when that workflow changes.
+  # readable version, the repo-tasks release that commit is. Bump both together when that workflow
+  # changes; `inv ci.check-actions` says when a newer release exists.
   audit:
-    uses: TheodoreAD/repo-tasks/.github/workflows/security-reusable.yml@d17c60715e2a7fd63cf22874255c6923277b7859 # 2026-08-31
+    uses: TheodoreAD/repo-tasks/.github/workflows/security-reusable.yml@e7c26b3968c39a6e78d0b6a31b8057be787f7c1b # v0.10.0

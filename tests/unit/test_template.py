@@ -170,8 +170,8 @@ def test_security_workflow_calls_the_family_audit_at_a_pinned_sha(render: Render
     expected, dropping it for a moving ref is the regression."""
     workflow = (render(COMBINATIONS["library"]) / ".github" / "workflows" / "security.yml").read_text()
     assert "TheodoreAD/repo-tasks/.github/workflows/security-reusable.yml@" in workflow
-    assert re.search(r"security-reusable\.yml@[0-9a-f]{40} # \d{4}-\d{2}-\d{2}\n", workflow), (
-        "the reusable audit must be pinned to a 40-character commit SHA with the date it names as a "
+    assert re.search(r"security-reusable\.yml@[0-9a-f]{40} # v\d+\.\d+\.\d+\n", workflow), (
+        "the reusable audit must be pinned to a 40-character commit SHA with the release it is as a "
         "trailing comment — the shape `inv ci.check-actions` reads a version out of"
     )
 

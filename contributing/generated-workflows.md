@@ -29,17 +29,19 @@ private repo would need Enterprise. That property is invisible from either file 
 the audit lives where it does.
 
 **Pinned to a commit, not `@main`.** A moving ref would change a generated repo's audit the moment
-the upstream default branch moved, in repos nobody is touching. The pin's trailing `# YYYY-MM-DD`
-comment is the readable version, because `repo-tasks` publishes no releases and there is no tag to
-name — and that shape (job-level `uses:`, 40-hex SHA, trailing comment) is what
-`inv ci.check-actions` parses a version out of. `tests/unit/test_template.py` asserts the shape
-rather than the commit, so bumping the pin is free and replacing it with a moving ref is caught.
+the upstream default branch moved, in repos nobody is touching. The pin's trailing `# vX.Y.Z`
+comment names the `repo-tasks` release that commit is. That shape (job-level `uses:`, 40-hex SHA,
+trailing comment) is what `inv ci.check-actions` reads a version from: it says when a newer release
+exists, and when the comment does not name the pinned commit. `tests/unit/test_template.py` asserts
+the shape rather than the commit, so bumping the pin is free and replacing it with a moving ref is
+caught.
 
-[PITFALL: **nothing watches that pin.** `ci.check-actions` resolves currency through each action's
-`releases/latest`, and `repo-tasks` publishes no releases and carries no tags, so its own reusable
-workflow is skipped as nobody's release to track. Every repo generated from here sits on whatever
-SHA the template baked in until a human looks. Bump it deliberately when that workflow changes; it
-has changed once, at its introduction.]
+[DECISION: **the pin moves only when the audit changes.** `repo-tasks` releases far more often than
+`security-reusable.yml` changes, so "behind" on this line is a prompt to diff that one file between
+the two tags, not to bump. Its content at `v0.10.0` is what the first pin ran.]
+
+Generated repos get no release or publish workflow of their own. `repo-tasks` has releases and a
+dispatch-only release workflow for itself; neither is part of the template.
 
 ## Action pins, and what actually watches them
 
