@@ -205,8 +205,10 @@ def test_with_docs_seeds_docs_site(render: Render) -> None:
 
 
 def _git(cwd: Path, *args: str) -> None:
+    # Long paths: under a temporary folder the template's own names pass the 260 characters Windows allows.
+    settings = ["user.name=test", "user.email=test@example.com", "core.longpaths=true"]
     _ = subprocess.run(
-        ["git", "-c", "user.name=test", "-c", "user.email=test@example.com", *args],
+        ["git", *(part for setting in settings for part in ("-c", setting)), *args],
         cwd=cwd,
         check=True,
         capture_output=True,
