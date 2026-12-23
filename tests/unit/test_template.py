@@ -5,7 +5,6 @@ nothing beyond the dev dependency group — that is what keeps it in the unit ti
 The one check that renders for real, _tasks and all, is
 test_generated_repo_passes_quality_check_out_of_the_box in tests/integration/test_e2e.py."""
 
-import re
 import shutil
 import subprocess
 import tomllib
@@ -162,18 +161,13 @@ def test_library_seeds_a_smoke_test(render: Render) -> None:
     assert (dst / "tests" / "unit" / "test_example_pkg.py").exists()
 
 
-def test_security_workflow_calls_the_family_audit_at_a_pinned_sha(render: Render) -> None:
-    """The audit is one reusable workflow for the whole family, called rather than copied, so the
-    generated file is a caller and nothing else. Pinned to a commit on purpose: a `@main` ref would
-    change a generated repo's audit whenever repo-tasks' default branch moved, in repos nobody is
-    touching. The assertion is on the pin's shape rather than on a specific commit — bumping it is
-    expected, dropping it for a moving ref is the regression."""
-    workflow = (render(COMBINATIONS["library"]) / ".github" / "workflows" / "security.yml").read_text()
-    assert "TheodoreAD/repo-tasks/.github/workflows/security-reusable.yml@" in workflow
-    assert re.search(r"security-reusable\.yml@[0-9a-f]{40} # v\d+\.\d+\.\d+\n", workflow), (
-        "the reusable audit must be pinned to a 40-character commit SHA with the release it is as a "
-        "trailing comment — the shape `inv ci.check-actions` reads a version out of"
-    )
+@pytest.mark.parametrize(("name", "shared"), [("ci.yml", "check"), ("security.yml", "security")])
+def test_a_workflow_calls_the_family_one_at_the_promoted_branch(render: Render, name: str, shared: str) -> None:
+    """Called rather than copied, so the generated file is a caller and nothing else. `ci-v1` moves only to a
+    commit whose own checks are green; `@main` would move with every push, and is the regression."""
+    workflow = (render(COMBINATIONS["library"]) / ".github" / "workflows" / name).read_text()
+    assert f"uses: TheodoreAD/repo-tasks/.github/workflows/{shared}-reusable.yml@ci-v1\n" in workflow
+    assert "steps:" not in workflow
 
 
 def test_with_docs_off_by_default_seeds_no_docs_site(render: Render) -> None:

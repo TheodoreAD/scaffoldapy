@@ -16,7 +16,7 @@ whole value is being offline and deterministic.
 The generated `AGENTS.md` says the same thing to the repo's own agents, because the natural reaction
 to a red check is to look for a code defect, and this one never is.
 
-## The audit is called, never copied
+## The audit and the gate are called, never copied
 
 `security.yml` is a caller for a reusable workflow that lives in `repo-tasks`, so the audit has one
 definition for the whole family and no per-repo drift for anyone to track. The job installs nothing
@@ -28,17 +28,15 @@ Team plans a reusable workflow must live in the same repository or a public one;
 private repo would need Enterprise. That property is invisible from either file and is the reason
 the audit lives where it does.
 
-**Pinned to a commit, not `@main`.** A moving ref would change a generated repo's audit the moment
-the upstream default branch moved, in repos nobody is touching. The pin's trailing `# vX.Y.Z`
-comment names the `repo-tasks` release that commit is. That shape (job-level `uses:`, 40-hex SHA,
-trailing comment) is what `inv ci.check-actions` reads a version from: it says when a newer release
-exists, and when the comment does not name the pinned commit. `tests/unit/test_template.py` asserts
-the shape rather than the commit, so bumping the pin is free and replacing it with a moving ref is
-caught.
+**Both workflows follow the branch `ci-v1`, not a commit.** [DECISION, 2026-12-23: this replaces the
+commit pin of 2026-09-07.] A pin kept each repo's audit still, and it also kept every fix out: the
+callers stood at five different commits. The branch moves only when `repo-tasks`' own checks are
+green on the new commit, by a deliberate `inv ci.promote`, so it is not the moving `@main` that the
+pin was against. The reasons are in `repo-tasks`' `contributing/shared-ci.md`.
 
-[DECISION: **the pin moves only when the audit changes.** `repo-tasks` releases far more often than
-`security-reusable.yml` changes, so "behind" on this line is a prompt to diff that one file between
-the two tags, not to bump. Its content at `v0.10.0` is what the first pin ran.]
+`ci.yml` is a caller too. The gate's steps live in `check-reusable.yml`, and what one repo wants
+beside them (a Windows leg, more Python versions, its own command before or after) is `[ci]` in its
+`repo-tasks.toml`. A generated repo has no such table and gets the plain gate.
 
 Generated repos get no release or publish workflow of their own. `repo-tasks` has releases and a
 dispatch-only release workflow for itself; neither is part of the template.
@@ -72,7 +70,7 @@ verified separately during the 2026-09-07 bump. Any interface-conditional workfl
 inherits this blind spot.]
 
 [PITFALL: **a version bump can invalidate a comment, and no gate can see it.** Both `ci.yml` copies
-explained `persist-credentials: false` by saying the token would otherwise be left "in
+once explained `persist-credentials: false` by saying the token would otherwise be left "in
 `.git/config`" — true through `checkout` v5, false from v6, which moved credential persistence to a
 separate file. Nothing in actionlint, zizmor or the test suite reads English, so the sentence would
 have survived the bump unread, and the template's copy ships it into every generated repo. Fixed in

@@ -30,9 +30,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Pinned to a commit, not @main: a moving ref would change this project's audit the moment the
-  # upstream default branch moved, in a repo nobody is touching. The trailing comment is the
-  # readable version, the repo-tasks release that commit is. Bump both together when that workflow
-  # changes; `inv ci.check-actions` says when a newer release exists.
+  # `ci-v1` is the branch every caller follows: repo-tasks' contributing/shared-ci.md.
   audit:
-    uses: TheodoreAD/repo-tasks/.github/workflows/security-reusable.yml@e7c26b3968c39a6e78d0b6a31b8057be787f7c1b # v0.10.0
+    uses: TheodoreAD/repo-tasks/.github/workflows/security-reusable.yml@ci-v1
