@@ -23,8 +23,8 @@ def run_in_generated_repo(dst: Path, *args: str) -> subprocess.CompletedProcess[
     Bare `inv`, not `uv run inv` — repo-tasks/invoke are deliberately never project dependencies
     of a generated repo (see pyproject.toml.jinja), only the globally `uv tool install`ed
     repo-tasks on this machine, the same assumption copier.yml's own _tasks and the generated
-    .github/workflows/ci.yml both make. `dst/.venv/bin` is prepended ahead of whatever's already
-    on PATH so the generated repo's own ruff/pytest/basedpyright/... always win over this suite's
+    .github/workflows/ci.yml both make. The venv's `bin` (`Scripts` on Windows) is prepended ahead
+    of whatever's already on PATH so the generated repo's own ruff/pytest/basedpyright/... always win over this suite's
     own dev venv (this suite's dependencies have no reason to match a given combination's —
     confirmed live: a bare inherited PATH resolved `pytest` to *this* repo's venv instead of the
     generated one, and the generated repo's `typer` dependency was invisible there).
@@ -32,10 +32,11 @@ def run_in_generated_repo(dst: Path, *args: str) -> subprocess.CompletedProcess[
     Lives here rather than in a conftest deliberately: it shells out into a generated repo, which
     is precisely the capability no unit-tier test should be able to reach by accident.
     """
+    scripts = dst / ".venv" / ("Scripts" if os.name == "nt" else "bin")
     return subprocess.run(
         list(args),
         cwd=dst,
-        env={**os.environ, "PATH": f"{dst / '.venv' / 'bin'}:{os.environ['PATH']}"},
+        env={**os.environ, "PATH": f"{scripts}{os.pathsep}{os.environ['PATH']}"},
         capture_output=True,
         text=True,
         check=False,
