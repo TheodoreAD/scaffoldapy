@@ -24,13 +24,13 @@ class RateLimiter:
 
     def wait(self) -> None:
         with self._lock:
-            now = time.monotonic()
+            # perf_counter, and a loop: before Python 3.13 Windows' monotonic() moves in 15.6ms
+            # steps, which lets a request through early.
             if self._last_request_at is not None:
-                elapsed = now - self._last_request_at
-                remaining = self._min_delay_seconds - elapsed
-                if remaining > 0:
+                due = self._last_request_at + self._min_delay_seconds
+                while (remaining := due - time.perf_counter()) > 0:
                     time.sleep(remaining)
-            self._last_request_at = time.monotonic()
+            self._last_request_at = time.perf_counter()
 
 
 class RobotsGuard:
