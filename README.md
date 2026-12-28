@@ -44,8 +44,8 @@ even though those are copy-only and never re-run on update.)
 Template content lives under `template/` (`_subdirectory: template` in `copier.yml`) — everything
 else at this repo's root (`pyproject.toml`, `tasks.py`, `ruff.toml`, ...) is `scaffoldapy`'s own dev
 tooling, dogfooding `repo-tasks` like every other repo in the family, and is never copied into a
-generated project. `ruff.toml`/`pyrightconfig.json`/`dprint.json`/`pytest.ini`/`.editorconfig` are
-**not** stamped into the template at all — `copier.yml`'s `_tasks` runs `inv configure` right after
+generated project. `ruff.toml`/`pyrefly.toml`/`dprint.json`/`pytest.ini`/`.editorconfig` are **not**
+stamped into the template at all — `copier.yml`'s `_tasks` runs `inv configure` right after
 generation, which pulls them from `repo-tasks`' canonical copies, the same mechanism every other
 consumer uses (see
 [`contributing/repo-family-architecture.md`](https://github.com/TheodoreAD/power-user-linux-setup/blob/master/contributing/repo-family-architecture.md)

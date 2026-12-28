@@ -14,8 +14,8 @@ import pytest
 from plumbum.machines import local
 
 # plumbum's LocalEnv has the mapping methods monkeypatch.setitem/delitem need without declaring
-# the Mapping ABC — hence the cast, via `object` because basedpyright flags a direct one as
-# non-overlapping.
+# the Mapping ABC — hence the cast, via `object` because a direct one is between
+# non-overlapping types.
 _plumbum_env = cast(MutableMapping[str, str], cast(object, local.env))
 
 

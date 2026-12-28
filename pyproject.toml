@@ -12,7 +12,6 @@ dependencies = []
 # copier.yml's _tasks, and every generated repo make.
 dev = [
   "copier",
-  "basedpyright>=1.39.10",
   "pytest",
   "ruff",
   "shellcheck-py",
@@ -27,6 +26,7 @@ dev = [
   "pytest-socket",
   "pytest-timeout",
   "pyrefly>=1.5.3,<1.6",
+  "types-pyyaml>=6.0.12.20261226",
 ]
 
 [tool.uv]

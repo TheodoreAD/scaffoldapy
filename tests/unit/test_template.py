@@ -28,11 +28,11 @@ def test_generates_valid_pyproject_and_config(render: Render, answers: dict[str,
     parsed = tomllib.loads(pyproject.read_text())
     assert parsed["project"]["name"] == pkg.replace("_", "-")
 
-    # ruff.toml/pyrightconfig.json/dprint.json/pytest.ini/.editorconfig are deliberately NOT
+    # ruff.toml/pyrefly.toml/dprint.json/pytest.ini/.editorconfig are deliberately NOT
     # stamped into the template at all — copier.yml's _tasks pulls them from repo-tasks'
     # canonical copies at generation time (skipped here, see the render fixture — exercised for
     # real in test_generated_repo_passes_quality_check_out_of_the_box below).
-    for name in ("ruff.toml", "pyrightconfig.json", "dprint.json", "pytest.ini", ".editorconfig"):
+    for name in ("ruff.toml", "pyrefly.toml", "dprint.json", "pytest.ini", ".editorconfig"):
         assert not (dst / name).exists()
 
     assert (dst / "README.md").exists()

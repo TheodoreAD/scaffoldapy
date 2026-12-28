@@ -24,7 +24,7 @@ def run_in_generated_repo(dst: Path, *args: str) -> subprocess.CompletedProcess[
     of a generated repo (see pyproject.toml.jinja), only the globally `uv tool install`ed
     repo-tasks on this machine, the same assumption copier.yml's own _tasks and the generated
     .github/workflows/ci.yml both make. The venv's `bin` (`Scripts` on Windows) is prepended ahead
-    of whatever's already on PATH so the generated repo's own ruff/pytest/basedpyright/... always win over this suite's
+    of whatever's already on PATH so the generated repo's own ruff/pytest/pyrefly/... always win over this suite's
     own dev venv (this suite's dependencies have no reason to match a given combination's —
     confirmed live: a bare inherited PATH resolved `pytest` to *this* repo's venv instead of the
     generated one, and the generated repo's `typer` dependency was invisible there).

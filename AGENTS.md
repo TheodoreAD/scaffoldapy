@@ -70,9 +70,9 @@ generated repo can have `site/` and `.cache/`; this one can't), so the guard che
 rather than equality.
 
 Others deliberately exist only at the root and must **not** be added to `template/` — `ruff.toml`,
-`pyrightconfig.json`, `dprint.json`, `pytest.ini`, `.editorconfig` are pulled from `repo-tasks`'
-canonical copies by `copier.yml`'s `_tasks` at generation time instead, and
-`tests/unit/test_template.py` asserts they're absent from a freshly rendered repo.
+`pyrefly.toml`, `dprint.json`, `pytest.ini`, `.editorconfig` are pulled from `repo-tasks`' canonical
+copies by `copier.yml`'s `_tasks` at generation time instead, and `tests/unit/test_template.py`
+asserts they're absent from a freshly rendered repo.
 
 Interface-conditional template files encode the condition in the _filename_, e.g.
 `template/tests/unit/{% if interface == "cli" %}test_cli.py{% endif %}.jinja` — an empty rendered

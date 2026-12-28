@@ -28,12 +28,11 @@ has neither problem, so whatever happens to the import mechanism, the contents s
 their own.
 
 Packaging is pytest's own documented recommendation for `prepend` mode, and it is a family-wide
-decision rather than a local one: the shipped `pyrightconfig.json` carries `extraPaths: ["."]` so
-basedpyright resolves `tests.support`, and the shipped `ruff.toml` carries a `flake8-tidy-imports`
-`banned-api` entry for `src` to close the second import route `extraPaths` opens. Both arrive
-through `configs.pull`, so none of it is per-repo drift. The reasoning for the family-wide half, and
-why `--import-mode=importlib` was ruled out, is in `repo-tasks`' `contributing/type-checking.md`
-under "Why `tests/` is a package".
+decision rather than a local one: pyrefly resolves `tests.support` from the repo root, and the
+shipped ruff profile carries a `flake8-tidy-imports` `banned-api` entry for `src` to close the
+second import route that opens. That profile arrives through `configs.pull`, so none of it is
+per-repo drift. The reasoning for the family-wide half, and why `--import-mode=importlib` was ruled
+out, is in `repo-tasks`' `contributing/type-checking.md` under "Why `tests/` is a package".
 
 **Rejected: renaming `support.py` to something uncollidable.** It was the cheap mitigation while the
 family question was open — one `git mv` and three import lines, most of the safety, neither adopting

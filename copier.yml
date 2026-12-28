@@ -23,8 +23,8 @@ interface:
     "Agent Skill only, no server process — e.g. product-research-pipeline": skill
     "Plain importable package, no entrypoint": library
 
-# One answer, and repo-tasks derives the rest from the requires-python it becomes: pyright's
-# pythonVersion (configs.pull), and the venv check. .python-version is rendered from the same
+# One answer, and repo-tasks derives the rest from the requires-python it becomes:
+# pyrefly.toml's python-version (configs.pull), and the venv check. .python-version is rendered from the same
 # answer, so the dev venv, the first uv sync and CI all run at the floor. setup-uv exports no
 # UV_PYTHON without a python-version input, which leaves uv reading this file, so ci.yml needs no
 # matrix and stays byte-identical to the root copy. The default is 3.11 for every interface a
@@ -107,7 +107,7 @@ _tasks:
     when: "{{ _copier_operation == 'copy' }}"
   - command: "inv configure"
     when: "{{ _copier_operation == 'copy' }}"
-  # After configure, which pulls pyrefly-base.toml: a new repo starts on pyrefly. An existing one
-  # moves when somebody runs this there, so `copier update` never changes its type checker.
+  # After configure, which pulls pyrefly-base.toml. repo-tasks 0.20.0's configs.pull already writes
+  # pyrefly.toml; this covers a machine whose global repo-tasks is older.
   - command: "inv typecheck.adopt"
     when: "{{ _copier_operation == 'copy' }}"
