@@ -14,18 +14,11 @@ source_plan: # the filing repo's plan that owns this decision, or blank if it re
 Landed: the e2e tier no longer needs `pyrightconfig.json`, its PATH is right on Windows, and the
 template's rate limiter holds its delay on Windows.
 
-Steps 1-6 are not started and wait for the repo-tasks 0.20.0 release (PR TheodoreAD/repo-tasks#36,
-open). This repo's CI and every generated repo install the version `bootstrap-repo-tasks.sh` pins,
-v0.10.0 today, which type-checks with basedpyright. So step 1 includes `inv repo-tasks.stamp`.
+Steps 1-6 are done on repo-tasks v0.20.0, in eb85631 (ruff and dprint layering) and 2b83ca6 (pyrefly).
+The gate and all 11 e2e combinations pass on Windows and in WSL.
 
-Measured 2026-12-29:
-
-- v0.19.0 (latest release): e2e 11 passed in WSL. On Windows it fails in the generated repo, where
-  `ensure-deps` writes a CRLF `pyproject.toml` that dprint rejects. PR #36 fixes that.
-- PR #36 at bf073f8, Windows: 9 passed, 2 failed on the rate limiter, fixed here since.
-
-Worktree setup on the Windows machine: the global repo-tasks tool was installed without
-`--with-executables-from invoke`, so there is no `inv`. Not changed here.
+Not pushed: the outgoing scan hits a private-repo name on an unchanged context line of `copier.yml`, on
+origin since ff912b3. Waiting for the user's decision. Next: push, then retire this plan.
 
 ## Context
 
