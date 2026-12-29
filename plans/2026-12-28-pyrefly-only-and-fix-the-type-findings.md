@@ -1,5 +1,5 @@
 ---
-status: idea
+status: landed
 updated: 2026-12-29
 source_repo: personal/repo-tasks
 source_session: 31ddeb65-e093-4fa6-bac3-cdb703813430.jsonl
@@ -14,11 +14,20 @@ source_plan: # the filing repo's plan that owns this decision, or blank if it re
 Landed: the e2e tier no longer needs `pyrightconfig.json`, its PATH is right on Windows, and the
 template's rate limiter holds its delay on Windows.
 
-Steps 1-6 are done on repo-tasks v0.20.0, in eb85631 (ruff and dprint layering) and 2b83ca6 (pyrefly).
-The gate and all 11 e2e combinations pass on Windows and in WSL.
+Steps 1-6 are done on repo-tasks v0.20.0, in eb85631 (ruff and dprint layering) and 2b83ca6
+(pyrefly). The gate and all 11 e2e combinations pass on Windows and in WSL.
 
-Not pushed: the outgoing scan hits a private-repo name on an unchanged context line of `copier.yml`, on
-origin since ff912b3. Waiting for the user's decision. Next: push, then retire this plan.
+Not pushed: the outgoing scan hits a private-repo name on an unchanged context line of `copier.yml`,
+on origin since ff912b3. Waiting for the user's decision. Next: push, then retire this plan.
+
+## Migrated to
+
+- The change: `pyrefly.toml`, `.repo-tasks/`, `repo-tasks.toml`, the template, and the bodies of
+  eb85631 and 2b83ca6.
+- How `tests.support` resolves: `contributing/test-suite.md`.
+- Why the rate limiter uses `perf_counter`: a comment in the template's `politeness.py`.
+
+Not migrated: the step list and the run results, which are done and in the commits.
 
 ## Context
 
